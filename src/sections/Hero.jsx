@@ -200,11 +200,71 @@ export default function Hero() {
               letterSpacing: '0.25em',
               color: 'var(--text-secondary)',
               textTransform: 'uppercase',
-              marginBottom: 'var(--space-lg)',
+              marginBottom: 'var(--space-md)',
             }}>
               <span style={{ width: 30, height: 1, background: 'var(--accent-primary)' }} />
               Software Developer
             </motion.div>
+
+            {/* Mobile Prominent 3D Celestial Eclipse (Above the Fold) */}
+            {isMobile && (
+              <motion.div
+                className="hero-3d-container"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div style={{
+                  position: 'absolute',
+                  inset: '-10%',
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(214,40,40,0.22) 0%, rgba(201,164,92,0.08) 45%, transparent 70%)',
+                  filter: 'blur(40px)',
+                  pointerEvents: 'none',
+                }} />
+
+                <Suspense fallback={
+                  <div style={{ position: 'relative', width: 240, height: 240, maxWidth: '100%', margin: '0 auto' }}>
+                    <div style={{
+                      position: 'absolute', inset: 0, borderRadius: '50%',
+                      border: '1px solid rgba(214,40,40,0.2)',
+                      animation: 'rotate 8s linear infinite',
+                    }} />
+                    <div style={{
+                      position: 'absolute', inset: '30%',
+                      borderRadius: '50%',
+                      background: 'radial-gradient(circle, rgba(214,40,40,0.4), transparent)',
+                      animation: 'coreGlow 2s ease-in-out infinite',
+                    }} />
+                  </div>
+                }>
+                  <Canvas
+                    camera={{ position: [0, 0, 3.0], fov: 48 }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      touchAction: 'pan-y',
+                      pointerEvents: 'none',
+                    }}
+                    gl={{ antialias: true, alpha: true }}
+                    dpr={[1, 2]}
+                  >
+                    <ReactorScene />
+                    <OrbitControls
+                      enableZoom={false}
+                      enablePan={false}
+                      enableRotate={false}
+                      autoRotate
+                      autoRotateSpeed={0.8}
+                      dampingFactor={0.05}
+                      enableDamping
+                      maxPolarAngle={Math.PI}
+                      minPolarAngle={0}
+                    />
+                  </Canvas>
+                </Suspense>
+              </motion.div>
+            )}
 
             {/* Tagline */}
             <motion.p
@@ -254,64 +314,66 @@ export default function Hero() {
 
           </motion.div>
 
-          {/* Right side — 3D Canvas */}
-          <motion.div
-            className="hero-3d-container"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* Outer Eclipse Glow Aura */}
-            <div style={{
-              position: 'absolute',
-              inset: '-10%',
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(214,40,40,0.22) 0%, rgba(201,164,92,0.08) 45%, transparent 70%)',
-              filter: 'blur(40px)',
-              pointerEvents: 'none',
-            }} />
+          {/* Right side — Desktop 3D Canvas */}
+          {!isMobile && (
+            <motion.div
+              className="hero-3d-container"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+            >
+              {/* Outer Eclipse Glow Aura */}
+              <div style={{
+                position: 'absolute',
+                inset: '-10%',
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(214,40,40,0.22) 0%, rgba(201,164,92,0.08) 45%, transparent 70%)',
+                filter: 'blur(40px)',
+                pointerEvents: 'none',
+              }} />
 
-            <Suspense fallback={
-              <div style={{ position: 'relative', width: 280, height: 280, maxWidth: '100%' }}>
-                <div style={{
-                  position: 'absolute', inset: 0, borderRadius: '50%',
-                  border: '1px solid rgba(214,40,40,0.2)',
-                  animation: 'rotate 8s linear infinite',
-                }} />
-                <div style={{
-                  position: 'absolute', inset: '30%',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(214,40,40,0.4), transparent)',
-                  animation: 'coreGlow 2s ease-in-out infinite',
-                }} />
-              </div>
-            }>
-              <Canvas
-                camera={{ position: [0, 0, isMobile ? 3.7 : 5.4], fov: 48 }}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  touchAction: 'pan-y',
-                  pointerEvents: isMobile ? 'none' : 'auto',
-                }}
-                gl={{ antialias: true, alpha: true }}
-                dpr={[1, 2]}
-              >
-                <ReactorScene />
-                <OrbitControls
-                  enableZoom={false}
-                  enablePan={false}
-                  enableRotate={!isMobile}
-                  autoRotate
-                  autoRotateSpeed={0.5}
-                  dampingFactor={0.05}
-                  enableDamping
-                  maxPolarAngle={Math.PI}
-                  minPolarAngle={0}
-                />
-              </Canvas>
-            </Suspense>
-          </motion.div>
+              <Suspense fallback={
+                <div style={{ position: 'relative', width: 280, height: 280, maxWidth: '100%' }}>
+                  <div style={{
+                    position: 'absolute', inset: 0, borderRadius: '50%',
+                    border: '1px solid rgba(214,40,40,0.2)',
+                    animation: 'rotate 8s linear infinite',
+                  }} />
+                  <div style={{
+                    position: 'absolute', inset: '30%',
+                    borderRadius: '50%',
+                    background: 'radial-gradient(circle, rgba(214,40,40,0.4), transparent)',
+                    animation: 'coreGlow 2s ease-in-out infinite',
+                  }} />
+                </div>
+              }>
+                <Canvas
+                  camera={{ position: [0, 0, 5.4], fov: 48 }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    touchAction: 'pan-y',
+                    pointerEvents: 'auto',
+                  }}
+                  gl={{ antialias: true, alpha: true }}
+                  dpr={[1, 2]}
+                >
+                  <ReactorScene />
+                  <OrbitControls
+                    enableZoom={false}
+                    enablePan={false}
+                    enableRotate={true}
+                    autoRotate
+                    autoRotateSpeed={0.5}
+                    dampingFactor={0.05}
+                    enableDamping
+                    maxPolarAngle={Math.PI}
+                    minPolarAngle={0}
+                  />
+                </Canvas>
+              </Suspense>
+            </motion.div>
+          )}
         </div>
 
         {/* Scroll indicator */}
