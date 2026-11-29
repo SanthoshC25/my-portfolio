@@ -1,173 +1,135 @@
-import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
 import experience from '../data/experience';
+import skills from '../data/skills';
 
 export default function Experience() {
+  const allSkills = skills.flatMap((cat) => cat.skills.map((s) => s.name));
+
   return (
-    <section id="experience" className="section-padding" style={{ background: 'var(--bg-secondary)' }}>
-      <div className="container">
-        <SectionHeading title="My Journey" subtitle="Experience" />
-
-        <div style={{
-          position: 'relative',
-          maxWidth: 800,
-          margin: '0 auto',
-          paddingLeft: 40,
-        }}>
-          {/* Timeline line */}
-          <div style={{
-            position: 'absolute',
-            left: 15,
-            top: 0,
-            bottom: 0,
-            width: 2,
-            background: 'linear-gradient(180deg, var(--accent-primary), var(--accent-secondary), transparent)',
-            borderRadius: 1,
-          }} />
-
-          {experience.map((exp, i) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+    <section
+      id="experience"
+      style={{
+        backgroundColor: 'var(--bg-primary)',
+        padding: 'clamp(3rem, 7vw, 6rem) clamp(16px, 4vw, 48px)',
+        borderTop: '1px solid var(--border-subtle)',
+      }}
+    >
+      <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '48px',
+            alignItems: 'start',
+          }}
+        >
+          {/* Experience Column */}
+          <div>
+            <p
               style={{
-                position: 'relative',
-                marginBottom: i < experience.length - 1 ? 'var(--space-2xl)' : 0,
-                paddingLeft: 'var(--space-2xl)',
+                fontSize: '0.8rem',
+                fontWeight: 500,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'var(--text-muted)',
+                marginBottom: 12,
               }}
             >
-              {/* Timeline dot */}
-              <div style={{
-                position: 'absolute',
-                left: -26,
-                top: 24,
-                width: 14,
-                height: 14,
-                borderRadius: '50%',
-                background: 'var(--bg-secondary)',
-                border: '3px solid var(--accent-primary)',
-                boxShadow: '0 0 12px rgba(214,40,40,0.3)',
-                zIndex: 2,
-              }} />
+              Experience
+            </p>
 
-              {/* Card */}
-              <div style={{
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-xl)',
-                transition: 'border-color 0.3s, box-shadow 0.3s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214,40,40,0.2)';
-                e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.2)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-color)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
+            {experience.map((exp) => (
+              <div
+                key={exp.id}
+                style={{
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 24,
+                  padding: '28px',
+                }}
               >
-                {/* Header */}
-                <div style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-start',
-                  flexWrap: 'wrap',
-                  gap: 'var(--space-sm)',
-                  marginBottom: 'var(--space-sm)',
-                }}>
-                  <div>
-                    <h3 style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.2rem',
-                      fontWeight: 700,
-                      color: 'var(--text-primary)',
-                      marginBottom: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                    }}>
-                      <Briefcase size={18} color="var(--accent-primary)" />
-                      {exp.company}
-                    </h3>
-                    <p style={{
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '0.95rem',
-                      fontWeight: 600,
-                      color: 'var(--accent-primary)',
-                      margin: '2px 0 0',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      flexWrap: 'wrap',
-                    }}>
-                      <span>{exp.role}</span>
-                      {exp.domain && (
-                        <span style={{
-                          fontSize: '0.72rem',
-                          fontWeight: 500,
-                          fontFamily: 'var(--font-mono)',
-                          color: 'var(--accent-secondary)',
-                          background: 'rgba(201, 164, 92, 0.1)',
-                          border: '1px solid rgba(201, 164, 92, 0.25)',
-                          padding: '2px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                        }}>
-                          Domain: {exp.domain}
-                        </span>
-                      )}
-                    </p>
-                  </div>
-                  <span style={{
-                    padding: '4px 12px',
-                    borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(214,40,40,0.08)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.75rem',
-                    color: 'var(--accent-secondary)',
-                    letterSpacing: '0.03em',
-                    whiteSpace: 'nowrap',
-                  }}>
-                    {exp.period}
-                  </span>
-                </div>
-
-                {/* Description */}
-                <p style={{
-                  fontSize: '0.9rem',
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.8,
-                  marginBottom: 'var(--space-md)',
-                }}>
+                <span
+                  style={{
+                    display: 'inline-block',
+                    fontSize: '0.78rem',
+                    fontWeight: 500,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#d8b4fe',
+                    marginBottom: 8,
+                  }}
+                >
+                  {exp.period}
+                </span>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 700,
+                    fontSize: '1.6rem',
+                    textTransform: 'uppercase',
+                    color: '#FFFFFF',
+                    marginBottom: 4,
+                  }}
+                >
+                  {exp.company}
+                </h3>
+                <p
+                  style={{
+                    fontSize: '1rem',
+                    fontWeight: 500,
+                    color: 'var(--text-silver)',
+                    marginBottom: 12,
+                  }}
+                >
+                  {exp.role} · {exp.domain}
+                </p>
+                <p
+                  style={{
+                    fontWeight: 300,
+                    fontSize: '0.95rem',
+                    lineHeight: 1.6,
+                    color: 'var(--text-muted)',
+                  }}
+                >
                   {exp.description}
                 </p>
-
-                {/* Technologies */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      style={{
-                        padding: '3px 10px',
-                        borderRadius: 'var(--radius-sm)',
-                        background: 'rgba(214,40,40,0.06)',
-                        border: '1px solid rgba(214,40,40,0.1)',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.7rem',
-                        color: 'var(--text-secondary)',
-                        letterSpacing: '0.03em',
-                      }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+
+          {/* Core Stack Column */}
+          <div>
+            <p
+              style={{
+                fontSize: '0.8rem',
+                fontWeight: 500,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'var(--text-muted)',
+                marginBottom: 12,
+              }}
+            >
+              Core Stack &amp; Tools
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {allSkills.map((name) => (
+                <span
+                  key={name}
+                  style={{
+                    padding: '10px 18px',
+                    borderRadius: 9999,
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--border-subtle)',
+                    color: 'var(--text-silver)',
+                    fontSize: '0.88rem',
+                    fontWeight: 500,
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

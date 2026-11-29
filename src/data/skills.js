@@ -55,6 +55,11 @@ const skills = [
         name: 'REST API',
         icon: 'Layers',
         description: 'RESTful service design and integration'
+      },
+      {
+        name: 'Python',
+        icon: 'Code2',
+        description: 'Backend scripting, automation, and API development'
       }
     ]
   },
@@ -62,6 +67,11 @@ const skills = [
     id: 'database',
     category: 'Database',
     skills: [
+      {
+        name: 'PostgreSQL',
+        icon: 'Database',
+        description: 'Advanced relational database architecture and indexing'
+      },
       {
         name: 'MySQL',
         icon: 'Database',

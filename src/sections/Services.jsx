@@ -1,152 +1,134 @@
 import { motion } from 'framer-motion';
-import {
-  Globe, Layout, Smartphone, Code2, Monitor, Server, ArrowRight
-} from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
 
-const offerings = [
-  { icon: Globe, title: 'Business Websites', desc: 'Professional websites that represent your brand online.' },
-  { icon: Layout, title: 'Landing Pages', desc: 'High-converting landing pages with stunning design.' },
-  { icon: Smartphone, title: 'Responsive Web Apps', desc: 'Web applications that work beautifully on any device.' },
-  { icon: Code2, title: 'API Integration', desc: 'Seamless integration of third-party services and APIs.' },
-  { icon: Monitor, title: 'Frontend Development', desc: 'Modern, interactive user interfaces with React.' },
-  { icon: Server, title: 'Backend Development', desc: 'Robust server-side logic and database solutions.' },
+const services = [
+  {
+    num: '01',
+    title: 'Full-Stack Web Apps',
+    description:
+      'End-to-end scalable web applications engineered for speed, high SEO performance, and seamless user journeys from database to browser.',
+  },
+  {
+    num: '02',
+    title: 'ASP.NET Core & APIs',
+    description:
+      'Enterprise-grade C# / .NET Core backend architectures, secure RESTful APIs, authentication systems, and business workflow automation.',
+  },
+  {
+    num: '03',
+    title: 'React & Modern UI',
+    description:
+      'Responsive, component-driven interfaces with fluid micro-interactions, clean accessibility, and sub-second page load performance.',
+  },
+  {
+    num: '04',
+    title: 'Database Architecture',
+    description:
+      'Normalized relational schemas, query optimization, and high-reliability data pipelines built on PostgreSQL, MSSQL, and MySQL.',
+  },
+  {
+    num: '05',
+    title: 'Cloud & Deployment',
+    description:
+      'Production hosting on AWS and Linux environments with CI/CD pipelines, SSL security, and automated zero-downtime releases.',
+  },
 ];
 
 export default function Services() {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section id="services" className="section-padding" style={{ background: 'var(--bg-primary)', position: 'relative' }}>
-      {/* Background accent */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 400,
-        background: 'linear-gradient(180deg, var(--bg-secondary), transparent)',
-        pointerEvents: 'none',
-      }} />
+    <section
+      id="services"
+      style={{
+        backgroundColor: '#FFFFFF',
+        color: '#0C0C0C',
+        borderTopLeftRadius: 'clamp(36px, 6vw, 72px)',
+        borderTopRightRadius: 'clamp(36px, 6vw, 72px)',
+        borderBottomLeftRadius: 'clamp(36px, 6vw, 72px)',
+        borderBottomRightRadius: 'clamp(36px, 6vw, 72px)',
+        padding: 'clamp(4rem, 9vw, 8rem) clamp(20px, 5vw, 60px)',
+      }}
+    >
+      <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+        <h2
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 900,
+            fontSize: 'clamp(3.2rem, 12vw, 9.5rem)',
+            textTransform: 'uppercase',
+            letterSpacing: '-0.04em',
+            lineHeight: 0.9,
+            color: '#0C0C0C',
+            textAlign: 'center',
+            marginBottom: 'clamp(3rem, 6vw, 5rem)',
+          }}
+        >
+          SERVICES
+        </h2>
 
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <SectionHeading title="Let's Build Something Great" subtitle="Services" />
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-          gap: 'var(--space-lg)',
-          marginBottom: 'var(--space-4xl)',
-        }}>
-          {offerings.map((item, i) => (
+        <div>
+          {services.map((svc, idx) => (
             <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 25 }}
+              key={svc.num}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              whileHover={{ y: -5 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
               style={{
-                padding: 'var(--space-xl)',
-                background: 'var(--bg-card)',
-                border: '1px solid var(--border-color)',
-                borderRadius: 'var(--radius-lg)',
                 display: 'flex',
-                alignItems: 'flex-start',
-                gap: 'var(--space-md)',
-                cursor: 'default',
-                transition: 'border-color 0.3s, box-shadow 0.3s',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(214,40,40,0.2)';
-                e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.15)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-color)';
-                e.currentTarget.style.boxShadow = 'none';
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '16px 32px',
+                padding: 'clamp(1.5rem, 3.5vw, 2.5rem) 0',
+                borderTop: '1px solid rgba(12, 12, 12, 0.15)',
+                borderBottom:
+                  idx === services.length - 1
+                    ? '1px solid rgba(12, 12, 12, 0.15)'
+                    : 'none',
               }}
             >
-              <div style={{
-                width: 44,
-                height: 44,
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(214,40,40,0.08)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                <item.icon size={22} color="var(--accent-primary)" />
-              </div>
-              <div>
-                <h4 style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 700,
-                  fontSize: '1rem',
-                  color: 'var(--text-primary)',
-                  marginBottom: 4,
-                }}>
-                  {item.title}
-                </h4>
-                <p style={{
-                  fontSize: '0.85rem',
-                  color: 'var(--text-secondary)',
-                  lineHeight: 1.6,
-                  margin: 0,
-                }}>
-                  {item.desc}
+              <span
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 900,
+                  fontSize: 'clamp(2.8rem, 7vw, 6.5rem)',
+                  lineHeight: 0.9,
+                  color: '#0C0C0C',
+                  fontVariantNumeric: 'tabular-nums',
+                  minWidth: '110px',
+                }}
+              >
+                {svc.num}
+              </span>
+
+              <div style={{ flex: '1 1 320px', maxWidth: 640 }}>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 700,
+                    fontSize: 'clamp(1.4rem, 2.8vw, 2.2rem)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '-0.01em',
+                    color: '#0C0C0C',
+                    marginBottom: 6,
+                  }}
+                >
+                  {svc.title}
+                </h3>
+                <p
+                  style={{
+                    fontWeight: 300,
+                    fontSize: 'clamp(0.95rem, 1.3vw, 1.1rem)',
+                    lineHeight: 1.55,
+                    color: '#0C0C0C',
+                    opacity: 0.65,
+                  }}
+                >
+                  {svc.description}
                 </p>
               </div>
             </motion.div>
           ))}
         </div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          style={{
-            textAlign: 'center',
-            padding: 'var(--space-3xl) var(--space-xl)',
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border-color)',
-            borderRadius: 'var(--radius-xl)',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Gradient bg */}
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(135deg, rgba(214,40,40,0.03), rgba(201,164,92,0.03))',
-            pointerEvents: 'none',
-          }} />
-
-          <h3 style={{
-            fontFamily: 'var(--font-heading)',
-            fontSize: 'clamp(1.3rem, 3vw, 2rem)',
-            fontWeight: 800,
-            color: 'var(--text-primary)',
-            marginBottom: 'var(--space-lg)',
-            position: 'relative',
-          }}>
-            Have a Project in Mind?
-          </h3>
-          <motion.button
-            className="btn btn-primary"
-            onClick={() => scrollTo('contact')}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            style={{ position: 'relative' }}
-          >
-            Start a Project <ArrowRight size={16} />
-          </motion.button>
-        </motion.div>
       </div>
     </section>
   );

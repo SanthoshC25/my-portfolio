@@ -1,194 +1,126 @@
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
-import { motion } from 'framer-motion';
-import socialLinks from '../data/socialLinks';
+import { ArrowUp } from 'lucide-react';
 
-const footerLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
-];
-
-const socialIcons = { Github, Linkedin, Mail };
-
-export default function Footer() {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+export default function Footer({ onOpenContact }) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer style={{
-      background: 'var(--bg-secondary)',
-      borderTop: '1px solid var(--border-color)',
-      padding: 'var(--space-3xl) 0 var(--space-xl)',
-      position: 'relative',
-    }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 var(--space-xl)' }}>
-        {/* Top */}
-        <div className="footer-content" style={{
+    <footer
+      style={{
+        backgroundColor: 'var(--bg-primary)',
+        borderTop: '1px solid var(--border-subtle)',
+        padding: 'clamp(3rem, 6vw, 4.5rem) clamp(20px, 5vw, 48px) 2rem',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1180,
+          margin: '0 auto',
           display: 'flex',
           flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          gap: 'var(--space-2xl)',
-          marginBottom: 'var(--space-2xl)',
-        }}>
-          {/* Brand */}
-          <div>
-            {/* Marvel-style red name box */}
-            <div style={{
-              background: 'var(--accent-primary)',
-              padding: '5px 14px 4px',
-              display: 'inline-block',
-              marginBottom: 8,
-              clipPath: 'polygon(0 0, 97% 0, 100% 100%, 3% 100%)',
-            }}>
-              <span style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '1.3rem',
-                fontWeight: 900,
-                letterSpacing: '0.18em',
-                color: '#FFFFFF',
-                textTransform: 'uppercase',
-                display: 'block',
-              }}>
-                Santhosh
-              </span>
-            </div>
-            {/* Subtitle */}
-            <p style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.5rem',
-              letterSpacing: '0.3em',
-              color: 'var(--accent-secondary)',
-              textTransform: 'uppercase',
-              marginBottom: 'var(--space-sm)',
-              paddingLeft: 2,
-            }}>
-              Software Developer
-            </p>
-            <p style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.9rem',
-              color: 'var(--text-secondary)',
-              fontStyle: 'italic',
-            }}>
-              Engineering Digital Experiences.
-            </p>
-          </div>
-
-          {/* Nav Links */}
-          <div style={{ display: 'flex', gap: 'var(--space-lg)', flexWrap: 'wrap' }}>
-            {footerLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => { e.preventDefault(); scrollTo(link.id); }}
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '0.85rem',
-                  color: 'var(--text-secondary)',
-                  textDecoration: 'none',
-                  transition: 'color 0.3s',
-                }}
-                onMouseEnter={(e) => e.target.style.color = 'var(--accent-primary)'}
-                onMouseLeave={(e) => e.target.style.color = 'var(--text-secondary)'}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Social */}
-          <div style={{ display: 'flex', gap: 'var(--space-sm)' }}>
-            {Object.values(socialLinks).map((link) => {
-              const Icon = socialIcons[link.iconName] || Mail;
-              const href = link.address ? `mailto:${link.address}` : link.url;
-              return (
-                <motion.a
-                  key={link.label}
-                  href={href}
-                  target={link.address ? undefined : '_blank'}
-                  rel={link.address ? undefined : 'noopener noreferrer'}
-                  whileHover={{ y: -3, scale: 1.1 }}
-                  aria-label={link.label}
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--border-color)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--text-secondary)',
-                    textDecoration: 'none',
-                    transition: 'all 0.3s',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                    e.currentTarget.style.color = 'var(--accent-primary)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-color)';
-                    e.currentTarget.style.color = 'var(--text-secondary)';
-                  }}
-                >
-                  <Icon size={18} />
-                </motion.a>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div style={{
-          height: 1,
-          background: 'linear-gradient(90deg, transparent, var(--border-color), transparent)',
-          marginBottom: 'var(--space-lg)',
-        }} />
-
-        {/* Bottom */}
-        <div style={{
-          display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 'var(--space-md)',
-        }}>
-          <p style={{
-            fontSize: '0.8rem',
-            color: 'var(--text-secondary)',
-            margin: 0,
-          }}>
-            © {new Date().getFullYear()} Santhosh Kumar. All rights reserved.
-          </p>
+          gap: '28px',
+          paddingBottom: '2.5rem',
+          borderBottom: '1px solid var(--border-subtle)',
+        }}
+      >
+        {/* Left Wordmark */}
+        <div>
+          <span
+            className="metallic-heading"
+            style={{ fontSize: '2.2rem', display: 'block', lineHeight: 1 }}
+          >
+            SANTHOSH
+          </span>
+          <span
+            style={{
+              fontSize: '0.75rem',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              color: 'var(--text-muted)',
+              display: 'block',
+              marginTop: 6,
+            }}
+          >
+            Software Developer · ASP.NET &amp; React
+          </span>
+        </div>
 
-          <motion.button
+        {/* Center Social Links */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+          <a
+            href="https://www.linkedin.com/in/santhosh-kumar-c-8b25a327b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-btn"
+            style={{ textDecoration: 'none' }}
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/SanthoshC25?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-btn"
+            style={{ textDecoration: 'none' }}
+          >
+            GitHub
+          </a>
+          <a
+            href="mailto:santhoshmails2002@gmail.com"
+            className="nav-btn"
+            style={{ textDecoration: 'none' }}
+          >
+            Email
+          </a>
+        </div>
+
+        {/* Right Actions */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <button
+            type="button"
             onClick={scrollToTop}
-            whileHover={{ y: -3 }}
-            whileTap={{ scale: 0.9 }}
             aria-label="Back to top"
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-color)',
-              background: 'transparent',
-              color: 'var(--text-secondary)',
-              cursor: 'pointer',
+              width: 44,
+              height: 44,
+              borderRadius: '50%',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-silver)',
+              color: 'var(--text-silver)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              transition: 'all 0.3s',
+              cursor: 'pointer',
+              transition: 'transform 0.2s ease',
             }}
           >
             <ArrowUp size={18} />
-          </motion.button>
+          </button>
+
+          <button type="button" className="cta-pill" onClick={onOpenContact}>
+            Let&apos;s Talk
+          </button>
         </div>
+      </div>
+
+      {/* Bottom Sub-bar */}
+      <div
+        style={{
+          maxWidth: 1180,
+          margin: '1.5rem auto 0',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          gap: '12px',
+          fontSize: '0.82rem',
+          color: 'var(--text-muted)',
+        }}
+      >
+        <span>© {new Date().getFullYear()} Santhosh Kumar. All rights reserved.</span>
+        <span>Built for speed, clarity &amp; precision.</span>
       </div>
     </footer>
   );
