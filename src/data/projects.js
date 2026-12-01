@@ -41,6 +41,27 @@ const projects = [
     githubUrl: 'https://github.com/SanthoshC25?tab=repositories',
     liveUrl: '#contact',
   },
+  {
+    id: 3,
+    index: '03',
+    category: 'Spiritual Concierge · React & Motion',
+    title: 'Teerthara',
+    tags: ['React 19', 'Vite 6', 'Framer Motion', 'Lucide React', 'CSS3', 'SEO / JSON-LD'],
+    description:
+      'Spiritual Journeys Seamlessly Guided. A destination-focused spiritual concierge landing page for Guruvayur Temple visits, weddings, premium stays, and cultural experiences in Kerala, featuring animated service showcases with image sliders, interactive Email & WhatsApp concierge outreach, and TravelAgency JSON-LD SEO.',
+    mainImage: '/images/teerthara-main.png',
+    detailImages: [
+      '/images/teerthara-detail-1.png',
+      '/images/teerthara-detail-2.png',
+    ],
+    specs: [
+      { label: 'Frontend', value: 'React 19 · Vite 6 · Framer Motion' },
+      { label: 'Services UI', value: 'Image Sliders · Smooth Nav · Mobile Drawer' },
+      { label: 'Outreach & SEO', value: 'WhatsApp & Email Modal · JSON-LD Schema' },
+    ],
+    githubUrl: 'https://github.com/SanthoshC25?tab=repositories',
+    liveUrl: '#contact',
+  },
 ];
 
 export default projects;
