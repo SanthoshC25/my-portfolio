@@ -3,33 +3,33 @@ import { motion } from 'framer-motion';
 const services = [
   {
     num: '01',
-    title: 'Full-Stack Web Apps',
+    title: 'Website Development',
     description:
-      'End-to-end scalable web applications engineered for speed, high SEO performance, and seamless user journeys from database to browser.',
+      'Modern, responsive websites designed to establish your online presence and grow your business.',
   },
   {
     num: '02',
-    title: 'ASP.NET Core & APIs',
+    title: 'Landing Page Development',
     description:
-      'Enterprise-grade C# / .NET Core backend architectures, secure RESTful APIs, authentication systems, and business workflow automation.',
+      'High-converting landing pages designed to showcase your products, services, and generate leads.',
   },
   {
     num: '03',
-    title: 'React & Modern UI',
+    title: 'Full-Stack Web Applications',
     description:
-      'Responsive, component-driven interfaces with fluid micro-interactions, clean accessibility, and sub-second page load performance.',
+      'Custom web applications with powerful backend systems, secure APIs, and seamless user experiences.',
   },
   {
     num: '04',
-    title: 'Database Architecture',
+    title: 'SaaS Development',
     description:
-      'Normalized relational schemas, query optimization, and high-reliability data pipelines built on PostgreSQL, MSSQL, and MySQL.',
+      'Scalable software-as-a-service solutions with user management, subscriptions, dashboards, and automation.',
   },
   {
     num: '05',
-    title: 'Cloud & Deployment',
+    title: 'Website Maintenance & Support',
     description:
-      'Production hosting on AWS and Linux environments with CI/CD pipelines, SSL security, and automated zero-downtime releases.',
+      'Ongoing updates, bug fixes, performance optimization, security, and technical support.',
   },
 ];
 
