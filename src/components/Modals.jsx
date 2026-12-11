@@ -202,7 +202,7 @@ export function ContactModal({ isOpen, onClose, defaultSubject = '' }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    service: defaultSubject || 'Full-Stack Web Application',
+    service: defaultSubject || 'Website Development',
     brief: '',
   });
   const [sent, setSent] = useState(false);
@@ -348,10 +348,11 @@ export function ContactModal({ isOpen, onClose, defaultSubject = '' }) {
               onChange={(e) => setForm({ ...form, service: e.target.value })}
               style={inputStyle}
             >
-              <option value="Full-Stack Web Application">Full-Stack Web Application</option>
-              <option value="ASP.NET Core & Backend API">ASP.NET Core &amp; Backend API</option>
-              <option value="React Frontend Development">React Frontend Development</option>
-              <option value="Database & Cloud Setup">Database &amp; Cloud Setup</option>
+              <option value="Website Development">Website Development</option>
+              <option value="Landing Page Development">Landing Page Development</option>
+              <option value="Full-Stack Web Applications">Full-Stack Web Applications</option>
+              <option value="SaaS Development">SaaS Development</option>
+              <option value="Website Maintenance & Support">Website Maintenance &amp; Support</option>
             </select>
             <textarea
               required

@@ -4,11 +4,11 @@ import { Send, CheckCircle, AlertCircle } from 'lucide-react';
 import socialLinks from '../data/socialLinks';
 
 const projectTypes = [
-  'Web Application',
-  'Landing Page',
-  'API Development',
-  'Consultation',
-  'Other',
+  'Website Development',
+  'Landing Page Development',
+  'Full-Stack Web Applications',
+  'SaaS Development',
+  'Website Maintenance & Support',
 ];
 
 const inputStyle = {
